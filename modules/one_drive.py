@@ -63,16 +63,15 @@ def get_driveitem_from_share_url(headers, share_url):
         return None
     return resp.json()
 
-# ==========================
-# 💾 Replace File Function
-# ==========================
-def replace_file_on_onedrive(headers, drive_id, folder_path, local_file_path):
+ 
+
+
+def replace_file_on_onedrive(headers, drive_id, item_id, local_file_path):
     """
-    Replaces or uploads a file to OneDrive/SharePoint.
-    If the file already exists, it is overwritten.
+    Replaces or uploads a file directly to the folder represented by the shared URL.
     """
     file_name = os.path.basename(local_file_path)
-    upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/root:/{folder_path}/{file_name}:/content"
+    upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}:/{file_name}:/content"
 
     try:
         with open(local_file_path, "rb") as f:
@@ -91,7 +90,8 @@ def replace_file_on_onedrive(headers, drive_id, folder_path, local_file_path):
 # ==========================
 # 🚀 Main Drive Function
 # ==========================
-def main_drive(share_links, upload_file=None, folder_path=""):
+ 
+def main_drive(share_links, upload_file=None):
     token = get_access_token()
     headers = {"Authorization": f"Bearer {token}"}
 
@@ -100,11 +100,11 @@ def main_drive(share_links, upload_file=None, folder_path=""):
         info = get_driveitem_from_share_url(headers, link)
         if info:
             drive_id = info.get("parentReference", {}).get("driveId")
+            item_id = info.get("id")
             name = info.get("name")
-            target_folder = folder_path or name
-            print(f"✅ Shared folder resolved: {name} | Drive ID: {drive_id}\n")
+            print(f"✅ Shared folder resolved: {name} | Drive ID: {drive_id} | Item ID: {item_id}\n")
 
             if upload_file:
-                replace_file_on_onedrive(headers, drive_id, target_folder, upload_file)
+                replace_file_on_onedrive(headers, drive_id, item_id, upload_file)
         else:
             print("❌ Could not resolve shared folder from link.")

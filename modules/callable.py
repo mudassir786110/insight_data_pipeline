@@ -6,9 +6,10 @@ from modules.opportunity import main_opportunity
 import time
 import os
 
+
 share_links = [
-    # "https://magshield.sharepoint.com/:f:/s/Magshield/ErHek_0UZRdCnLmpuWO2GLUB32rd_LdptML0IVuo4GWAwA?e=T9OyZ3",
-    "https://magshield-my.sharepoint.com/:f:/p/hussainm/Emqg670lFK5OuYdv5YBNTawBBou1_WCXMnJo3ouz73KZ0g?e=f8GSqP"
+    "https://magshield.sharepoint.com/sites/Magshield/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x012000E50C8FA1B0C81A4C9C26E6E96200FCDC&id=%2Fsites%2FMagshield%2FShared%20Documents%2FMagShield%20General%20Drive%2F10%2E%20Systems%2F10%2E5%20PowerBI%2FData%20Feeding%20Reports",
+    
 ]
 
 
