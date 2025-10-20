@@ -30,7 +30,7 @@ def upload_if_file_exists(file_path, label):
         print(f"⚠️ {label} file not found or not created. Skipping upload.")
 
 
-def main():
+def final():
     quote_file = main_quote()
     upload_if_file_exists(quote_file, "Quote")
     time.sleep(2)  
